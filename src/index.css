@@ -1,0 +1,354 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', 'Segoe UI', sans-serif;
+  background: #000;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+.futuristic-app {
+  position: relative;
+  height: 100vh;
+  overflow: hidden;
+  background: radial-gradient(ellipse at center, #1a1a2e 0%, #16213e 50%, #0f1419 100%);
+}
+
+.content-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  z-index: 10;
+  pointer-events: none;
+}
+
+.main-title-container {
+  text-align: center;
+  margin-bottom: 5rem;
+  pointer-events: none;
+}
+
+.main-title {
+  font-size: 5rem;
+  font-weight: 900;
+  color: #ffffff;
+  text-transform: uppercase;
+  letter-spacing: 8px;
+  line-height: 1.1;
+  margin-bottom: 2rem;
+  text-shadow: 
+    0 0 20px #ff006e,
+    0 0 40px #00f5ff,
+    0 0 60px #ffffff;
+  animation: titlePulse 4s ease-in-out infinite;
+}
+
+.title-word {
+  display: block;
+  animation: wordFloat 6s ease-in-out infinite;
+}
+
+.title-word:nth-child(2) {
+  animation-delay: 0.5s;
+}
+
+.title-word:nth-child(3) {
+  animation-delay: 1s;
+}
+
+.gradient-text {
+  background: linear-gradient(45deg, 
+    #ff006e, #00f5ff, #ffff00, #ff006e);
+  background-size: 400% 400%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: gradientFlow 3s ease-in-out infinite;
+}
+
+@keyframes titlePulse {
+  0%, 100% {
+    text-shadow: 
+      0 0 20px #ff006e,
+      0 0 40px #00f5ff;
+  }
+  50% {
+    text-shadow: 
+      0 0 30px #00f5ff,
+      0 0 60px #ff006e,
+      0 0 80px #ffffff;
+  }
+}
+
+@keyframes wordFloat {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes gradientFlow {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+.subtitle {
+  font-size: 1.8rem;
+  color: #ffffff77;
+  font-weight: 300;
+  letter-spacing: 2px;
+}
+
+.typing-effect {
+  border-right: 3px solid #00f5ff;
+  animation: typing 4s steps(40) infinite, blink 1s infinite;
+}
+
+@keyframes typing {
+  0%, 50% { border-color: #00f5ff; }
+  51%, 100% { border-color: transparent; }
+}
+
+@keyframes blink {
+  0%, 50% { border-color: #00f5ff; }
+  51%, 100% { border-color: transparent; }
+}
+
+.buttons-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+  gap: 3rem;
+  max-width: 1400px;
+  width: 100%;
+  padding: 0 2rem;
+  pointer-events: auto;
+}
+
+.design-button-3d {
+  cursor: pointer;
+  opacity: 0;
+  transition: all 0.3s ease;
+}
+
+.button-card {
+  position: relative;
+  width: 100%;
+  height: 320px;
+  border-radius: 25px;
+  border: 2px solid;
+  backdrop-filter: blur(20px);
+  overflow: hidden;
+  transform-style: preserve-3d;
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.design-button-3d:hover .button-card {
+  transform: translateY(-15px);
+  box-shadow: 
+    0 25px 50px rgba(0, 0, 0, 0.5),
+    0 0 0 1px rgba(255, 255, 255, 0.1);
+}
+
+.button-glow {
+  position: absolute;
+  top: -4px;
+  left: -4px;
+  right: -4px;
+  bottom: -4px;
+  border-radius: 25px;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  filter: blur(8px);
+  z-index: -1;
+  animation: glowPulse 3s ease-in-out infinite;
+}
+
+.design-button-3d:hover .button-glow {
+  opacity: 0.6;
+}
+
+@keyframes glowPulse {
+  0%, 100% { opacity: 0.3; }
+  50% { opacity: 0.8; }
+}
+
+.button-content {
+  position: relative;
+  padding: 3rem 2rem;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  z-index: 2;
+}
+
+.button-icon {
+  font-size: 4.5rem;
+  margin-bottom: 1.5rem;
+  display: block;
+  filter: drop-shadow(0 0 20px currentColor);
+  animation: iconFloat 3s ease-in-out infinite;
+}
+
+@keyframes iconFloat {
+  0%, 100% { transform: translateY(0px) scale(1); }
+  50% { transform: translateY(-8px) scale(1.1); }
+}
+
+.button-title {
+  color: #ffffff;
+  font-size: 2rem;
+  font-weight: 800;
+  margin-bottom: 1rem;
+  text-shadow: 0 0 20px rgba(255, 255, 255, 0.5);
+  letter-spacing: 1px;
+}
+
+.button-description {
+  color: #ffffff99;
+  font-size: 1.1rem;
+  line-height: 1.6;
+  margin-bottom: 2rem;
+  max-width: 280px;
+}
+
+.button-line {
+  width: 60%;
+  height: 3px;
+  border-radius: 2px;
+  position: relative;
+  overflow: hidden;
+}
+
+.button-line::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, 
+    transparent 0%, 
+    rgba(255, 255, 255, 0.8) 50%, 
+    transparent 100%);
+  animation: lineSlide 2s ease-in-out infinite;
+}
+
+@keyframes lineSlide {
+  0% { left: -100%; }
+  50%, 100% { left: 100%; }
+}
+
+.button-reflection {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, 
+    rgba(255, 255, 255, 0.15) 0%, 
+    transparent 50%);
+  border-radius: 25px;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.design-button-3d:hover .button-reflection {
+  opacity: 1;
+}
+
+/* انیمیشن‌های ورودی */
+@keyframes cardSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(100px) rotateX(45deg);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) rotateX(0deg);
+  }
+}
+
+/* ریسپانسیو */
+@media (max-width: 1200px) {
+  .main-title {
+    font-size: 4rem;
+    letter-spacing: 4px;
+  }
+  
+  .buttons-container {
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 2rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .main-title {
+    font-size: 2.8rem;
+    letter-spacing: 2px;
+  }
+  
+  .subtitle {
+    font-size: 1.4rem;
+  }
+  
+  .buttons-container {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    padding: 0 1rem;
+  }
+  
+  .button-card {
+    height: 280px;
+  }
+  
+  .button-content {
+    padding: 2rem 1.5rem;
+  }
+  
+  .button-icon {
+    font-size: 3.5rem;
+  }
+  
+  .button-title {
+    font-size: 1.6rem;
+  }
+  
+  .button-description {
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .main-title {
+    font-size: 2.2rem;
+    letter-spacing: 1px;
+  }
+  
+  .main-title-container {
+    margin-bottom: 3rem;
+  }
+  
+  .button-card {
+    height: 250px;
+  }
+  
+  .button-content {
+    padding: 1.5rem;
+  }
+}
